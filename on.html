@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Light</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: black;
+        
+            
+        }
+        .traffic-light {
+            background-color: lightblue;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: row; /* Buttons and light side by side */
+            align-items: center;
+            gap: 20px;
+            height: 300px;
+            width: 300px;
+            
+        }
+       h1 {
+          position: absolute;
+          top: 10px;
+          left: 50%;
+          /* transform: translateX(-50%); */
+          margin: 0;
+          color: rgb(255, 255, 255);
+          margin-top:170px;
+          margin-left: -120px;
+      
+        }
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        
+        }
+        .light {
+            width: 50px;
+            height: 150px;
+            background-color: #333;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            margin-left:80px;
+        
+        }
+        .light div {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: gray;
+        }
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: blue;
+            color: white;
+            margin-left: 20px;
+        }
+       
+        
+    </style>
+</head>
+<body>
+   
+  
+    <div class="traffic-light">
+     <h1 style="color: rgb(12, 5, 14);">TRAFFIC-LIGHT</h1>
+        <div class="buttons">
+            <button onclick="stop()" style="width:100px;">Stop</button><br>
+            <button onclick="ready()" style="width:100px;">Ready</button><br>
+            <button onclick="go()" style="width:100px;">Go</button>
+        </div>
+  
+        <div class="light">
+         
+            <div id="red"></div>
+            <div id="yellow"></div>
+            <div id="green" class="green"></div>
+        </div>
+    </div>
+
+    <script>
+        function stop() {
+            document.getElementById('red').style.backgroundColor = 'red';
+            document.getElementById('yellow').style.backgroundColor = 'gray';
+            document.getElementById('green').style.backgroundColor = 'gray';
+        }
+        function ready() {
+            document.getElementById('red').style.backgroundColor = 'gray';
+            document.getElementById('yellow').style.backgroundColor = 'yellow';
+            document.getElementById('green').style.backgroundColor = 'gray';
+        }
+        function go() {
+            document.getElementById('red').style.backgroundColor = 'gray';
+            document.getElementById('yellow').style.backgroundColor = 'gray';
+            document.getElementById('green').style.backgroundColor = 'green';
+        }
+    </script>
+</body>
+</html>
